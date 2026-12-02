@@ -1,0 +1,132 @@
+:host {
+  display: block;
+}
+
+.card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  background: #fffdf8;
+  border-color: rgb(43 33 28 / 0.08);
+  overflow: hidden;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 40px -24px rgb(43 33 28 / 0.45);
+
+    .cover {
+      transform: rotate(-2deg) translateY(-4px) scale(1.03);
+    }
+  }
+}
+
+.shelf {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 32px 22% 26px;
+  background:
+    radial-gradient(ellipse 60% 14% at 50% 92%, rgb(43 33 28 / 0.18), transparent 70%),
+    linear-gradient(160deg, var(--paper-deep), #ecdfca);
+}
+
+.cover {
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font: 600 11px/1.4 var(--font-body);
+  letter-spacing: 0.04em;
+  background: var(--ink);
+  color: #fff;
+
+  &[data-tag='Lançamento'] { background: var(--forest); }
+  &[data-tag='Oferta'] { background: var(--wine); }
+  &[data-tag='Pré-venda'] { background: #3d3a6b; }
+  &[data-tag='Mais vendido'] { background: var(--gold); color: var(--ink); }
+}
+
+.fav {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 2;
+  color: var(--ink-soft);
+
+  &.active {
+    color: var(--wine);
+  }
+}
+
+.info {
+  flex: 1;
+  padding: 18px 20px 6px !important;
+}
+
+.category {
+  font: 600 11px/1 var(--font-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--forest);
+}
+
+.title {
+  margin-top: 8px;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.author {
+  margin: 4px 0 10px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 0.85rem;
+
+  .star {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: var(--gold);
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px 18px 20px !important;
+}
+
+.price {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+
+  s {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  strong {
+    font: 700 1.25rem/1.1 var(--font-display);
+    color: var(--wine);
+  }
+}

@@ -1,0 +1,259 @@
+<div class="announcement">
+  <mat-icon>auto_awesome</mat-icon>
+  <span>Semana do Leitor: <strong>20% off</strong> em clássicos com o cupom <code>LERMAIS</code></span>
+</div>
+
+<mat-toolbar class="topbar">
+  <a class="brand" href="#">
+    <span class="brand-mark" aria-hidden="true">
+      <mat-icon>menu_book</mat-icon>
+    </span>
+    <span class="brand-name">Folha <em>&amp;</em> Tinta</span>
+  </a>
+
+  <nav class="nav" aria-label="Principal">
+    @for (link of navLinks; track link.href) {
+      <a matButton [href]="link.href">{{ link.label }}</a>
+    }
+  </nav>
+
+  <span class="spacer"></span>
+
+  <button matIconButton matTooltip="Buscar" aria-label="Buscar">
+    <mat-icon>search</mat-icon>
+  </button>
+  <button
+    matIconButton
+    matTooltip="Lista de desejos"
+    aria-label="Lista de desejos"
+    [matBadge]="favorites().size"
+    [matBadgeHidden]="favorites().size === 0"
+    matBadgeSize="small"
+  >
+    <mat-icon>favorite</mat-icon>
+  </button>
+  <button
+    matIconButton
+    matTooltip="Sacola"
+    aria-label="Sacola"
+    [matBadge]="cart().length"
+    [matBadgeHidden]="cart().length === 0"
+    matBadgeSize="small"
+  >
+    <mat-icon>shopping_bag</mat-icon>
+  </button>
+  <button matIconButton class="menu-toggle" [matMenuTriggerFor]="mobileMenu" aria-label="Menu">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <mat-menu #mobileMenu="matMenu">
+    @for (link of navLinks; track link.href) {
+      <a mat-menu-item [href]="link.href">{{ link.label }}</a>
+    }
+  </mat-menu>
+</mat-toolbar>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">Livraria independente · desde 1998</span>
+      <h1>
+        Toda história <em>boa</em> começa numa
+        <span class="underline">prateleira</span>.
+      </h1>
+      <p class="lead">
+        Lançamentos, clássicos e pequenos achados escolhidos a dedo pelos nossos livreiros.
+        Venha folhear — o café e a próxima leitura favorita ficam por nossa conta.
+      </p>
+      <div class="hero-actions">
+        <a matButton="filled" href="#vitrine" class="cta">
+          <mat-icon>auto_stories</mat-icon>
+          Explorar a vitrine
+        </a>
+        <a matButton="outlined" href="#clube" class="cta">Conhecer o Clube</a>
+      </div>
+      <ul class="stats">
+        <li><strong>12 mil</strong><span>títulos no acervo</span></li>
+        <li><strong>4,9★</strong><span>avaliação dos leitores</span></li>
+        <li><strong>48h</strong><span>entrega na capital</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="stack">
+        @for (book of heroBooks; track book.id; let i = $index) {
+          <app-book-cover class="hero-book" [attr.data-i]="i" [book]="book" />
+        }
+      </div>
+      <div class="sticker">
+        <span>Novidades<br />toda<br /><strong>semana</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- VITRINE -->
+  <section id="vitrine" class="section showcase">
+    <header class="section-head">
+      <div>
+        <span class="eyebrow">A vitrine</span>
+        <h2>Escolhidos pelos nossos livreiros</h2>
+      </div>
+      <mat-chip-listbox
+        class="filters"
+        aria-label="Filtrar por categoria"
+        [value]="selectedCategory()"
+        (change)="selectCategory($event.value ?? 'Todos')"
+      >
+        <mat-chip-option value="Todos">Todos</mat-chip-option>
+        @for (cat of categories; track cat) {
+          <mat-chip-option [value]="cat">{{ cat }}</mat-chip-option>
+        }
+      </mat-chip-listbox>
+    </header>
+
+    <div class="grid">
+      @for (book of visibleBooks(); track book.id) {
+        <app-book-card
+          class="grid-item"
+          [book]="book"
+          [favorite]="favorites().has(book.id)"
+          (addToCart)="addToCart($event)"
+          (toggleFavorite)="toggleFavorite($event)"
+        />
+      }
+    </div>
+  </section>
+
+  <!-- LIVRO DO MÊS -->
+  <section id="destaque" class="feature">
+    <div class="feature-inner">
+      <div class="feature-art">
+        <app-book-cover class="feature-cover" [book]="bookOfMonth" />
+      </div>
+      <div class="feature-copy">
+        <span class="eyebrow light">Livro do mês · Dezembro</span>
+        <h2>{{ bookOfMonth.title }}</h2>
+        <p class="by">por {{ bookOfMonth.author }}</p>
+        <blockquote>
+          “Consertar relógios é a arte de devolver às pessoas o tempo que elas acharam ter perdido.”
+        </blockquote>
+        <p>
+          Um velho relojoeiro revisita, peça por peça, as histórias de quem passou pelo seu
+          balcão. Um romance delicado sobre memória, ofício e afeto — perfeito para ler devagar.
+        </p>
+        <div class="feature-actions">
+          <button matButton="filled" class="gold" (click)="addToCart(bookOfMonth)">
+            <mat-icon>shopping_bag</mat-icon>
+            Garantir o meu
+          </button>
+          <span class="feature-price">R$ 54,90 <small>· com marcador exclusivo</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFÍCIOS -->
+  <section class="section benefits">
+    @for (b of benefits; track b.title) {
+      <article class="benefit">
+        <span class="benefit-icon"><mat-icon>{{ b.icon }}</mat-icon></span>
+        <h3>{{ b.title }}</h3>
+        <p>{{ b.text }}</p>
+      </article>
+    }
+  </section>
+
+  <!-- CLUBE -->
+  <section id="clube" class="section club">
+    <div class="club-card">
+      <div class="club-copy">
+        <span class="eyebrow">Clube Folha &amp; Tinta</span>
+        <h2>Um livro surpresa por mês, escolhido para você.</h2>
+        <p>
+          Conte do que você gosta e, todo mês, enviamos uma leitura com curadoria, um mimo
+          literário e acesso aos encontros com autores na loja.
+        </p>
+        <ul class="club-list">
+          <li><mat-icon>check_circle</mat-icon> 15% de desconto em toda a loja</li>
+          <li><mat-icon>check_circle</mat-icon> Pré-venda antecipada de lançamentos</li>
+          <li><mat-icon>check_circle</mat-icon> Cancele quando quiser</li>
+        </ul>
+      </div>
+      <div class="club-price">
+        <span class="from">a partir de</span>
+        <span class="amount"><small>R$</small>59<small>,90/mês</small></span>
+        <a matButton="filled" href="#newsletter">Quero participar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section id="leitores" class="section testimonials">
+    <header class="section-head center">
+      <div>
+        <span class="eyebrow">Quem lê, recomenda</span>
+        <h2>O que dizem nossos leitores</h2>
+      </div>
+    </header>
+    <div class="quotes">
+      @for (t of testimonials; track t.name) {
+        <figure class="quote">
+          <mat-icon class="quote-mark">format_quote</mat-icon>
+          <blockquote>{{ t.quote }}</blockquote>
+          <figcaption>
+            <span class="avatar">{{ t.name.charAt(0) }}</span>
+            <span>
+              <strong>{{ t.name }}</strong>
+              <small>{{ t.role }}</small>
+            </span>
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section id="newsletter" class="newsletter">
+    <div class="newsletter-inner">
+      <mat-icon class="newsletter-icon">mail</mat-icon>
+      <h2>Cartas da livraria</h2>
+      <p>Toda sexta, uma carta curta com indicações, trechos e eventos. Sem spam, só boas leituras.</p>
+      <form class="newsletter-form" (submit)="$event.preventDefault(); subscribe()">
+        <mat-form-field appearance="outline" class="email-field" subscriptSizing="dynamic">
+          <mat-label>Seu melhor e-mail</mat-label>
+          <mat-icon matPrefix>alternate_email</mat-icon>
+          <input matInput type="email" [formControl]="email" autocomplete="email" />
+          @if (email.hasError('email')) {
+            <mat-error>Hmm, esse e-mail não parece válido.</mat-error>
+          } @else if (email.hasError('required')) {
+            <mat-error>Conte pra gente seu e-mail.</mat-error>
+          }
+        </mat-form-field>
+        <button matButton="filled" type="submit" class="subscribe">Assinar</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <span class="brand-name">Folha <em>&amp;</em> Tinta</span>
+      <p>Rua das Letras, 128 · Centro<br />Seg a Sáb, 9h–21h · Dom, 10h–18h</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <a href="#vitrine">Vitrine</a>
+      <a href="#destaque">Livro do mês</a>
+      <a href="#clube">Clube de leitura</a>
+    </div>
+    <div>
+      <h4>Atendimento</h4>
+      <a href="#">Trocas e devoluções</a>
+      <a href="#">Encomendas</a>
+      <a href="#">Fale conosco</a>
+    </div>
+  </div>
+  <p class="copyright">© {{ year }} Folha &amp; Tinta Livraria. Feito com amor pelos livros.</p>
+</footer>

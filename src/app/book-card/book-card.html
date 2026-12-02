@@ -1,0 +1,41 @@
+<mat-card appearance="outlined" class="card">
+  <div class="shelf">
+    @if (book().tag; as tag) {
+      <span class="tag" [attr.data-tag]="tag">{{ tag }}</span>
+    }
+    <button
+      matIconButton
+      class="fav"
+      [class.active]="favorite()"
+      (click)="toggleFavorite.emit(book())"
+      [attr.aria-pressed]="favorite()"
+      [matTooltip]="favorite() ? 'Remover da lista de desejos' : 'Adicionar à lista de desejos'"
+    >
+      <mat-icon [class.filled]="favorite()">favorite</mat-icon>
+    </button>
+    <app-book-cover class="cover" [book]="book()" />
+  </div>
+
+  <mat-card-content class="info">
+    <span class="category">{{ book().category }}</span>
+    <h3 class="title">{{ book().title }}</h3>
+    <p class="author">{{ book().author }}</p>
+    <div class="rating" [attr.aria-label]="'Avaliação ' + book().rating + ' de 5'">
+      <mat-icon class="filled star">star</mat-icon>
+      <span>{{ book().rating | number: '1.1-1' : 'pt' }}</span>
+    </div>
+  </mat-card-content>
+
+  <mat-card-actions class="actions">
+    <div class="price">
+      @if (book().oldPrice) {
+        <s>{{ book().oldPrice | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt' }}</s>
+      }
+      <strong>{{ book().price | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt' }}</strong>
+    </div>
+    <button matButton="tonal" (click)="addToCart.emit(book())">
+      <mat-icon>add_shopping_cart</mat-icon>
+      Comprar
+    </button>
+  </mat-card-actions>
+</mat-card>
